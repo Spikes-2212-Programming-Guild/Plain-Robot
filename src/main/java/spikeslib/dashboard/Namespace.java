@@ -5,6 +5,7 @@ import edu.wpi.first.util.sendable.Sendable;
 import edu.wpi.first.util.struct.Struct;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
+import spikeslib.commandbased.TelemetryCommand;
 import spikeslib.control.*;
 
 import java.util.function.Supplier;
@@ -104,6 +105,10 @@ public interface Namespace {
      */
     default void publishCommand(String name, Command command, boolean runOnDisable) {
         publishSendable(name, command.ignoringDisable(runOnDisable));
+    }
+
+    default void publishCommand(TelemetryCommand telemetryCommand) {
+        publishSendable(telemetryCommand.getName(), telemetryCommand);
     }
 
     /**

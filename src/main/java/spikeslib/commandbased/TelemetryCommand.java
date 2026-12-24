@@ -12,6 +12,7 @@ public class TelemetryCommand extends Command {
     private double startTime;
 
     public TelemetryCommand(String commandName) {
+        setName(commandName);
         this.commandName = commandName;
     }
 
